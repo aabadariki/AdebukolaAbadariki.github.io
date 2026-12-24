@@ -1,871 +1,470 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Adebukola Abadariki — Cross-sector Systems Analyst</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Nunito+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --navy: #0D1E3A;
-    --navy-mid: #1A3C5E;
-    --navy-light: #274D73;
-    --gold: #B8922A;
-    --gold-light: #D4AA4A;
-    --white: #FFFFFF;
-    --off-white: #F7F6F2;
-    --light-gray: #E8E6E0;
-    --text-muted: #7A8494;
-    --text-body: #2C3444;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'Nunito Sans', sans-serif;
-    font-weight: 400;
-    color: var(--text-body);
-    background: var(--white);
-    overflow-x: hidden;
-  }
-
-  /* NAV */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    background: rgba(13, 30, 58, 0.97);
-    backdrop-filter: blur(8px);
-    padding: 0 5%;
-    display: flex; align-items: center; justify-content: space-between;
-    height: 64px;
-    border-bottom: 1px solid rgba(184,146,42,0.25);
-  }
-  .nav-brand {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 20px; font-weight: 600;
-    color: var(--white);
-    letter-spacing: 0.02em;
-    text-decoration: none;
-  }
-  .nav-brand span { color: var(--gold-light); }
-  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
-  .nav-links a {
-    color: rgba(255,255,255,0.75);
-    text-decoration: none;
-    font-size: 13px; font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--gold-light); }
-
-  .nav-toggle {
-    display: none;
-    background: none;
-    border: 1px solid rgba(255,255,255,0.3);
-    color: white;
-    padding: 6px 10px;
-    font-size: 14px;
-    cursor: pointer;
-  }
-
-  @media (max-width: 900px) {
-    .nav-links {
-      display: none;
-      position: absolute;
-      top: 64px;
-      right: 0;
-      background: rgba(13,30,58,0.98);
-      flex-direction: column;
-      width: 200px;
-      padding: 1rem;
-      gap: 1rem;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adebukola Abadariki | Strategy, Systems &amp; Economic Development</title>
+  <meta name="description" content="Adebukola Abadariki — strategy and business analytics professional with cross-sector experience in business operations, strategic projects, public systems and economic development.">
+  <meta name="theme-color" content="#11233c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Adebukola Abadariki | Strategy, Systems &amp; Economic Development">
+  <meta property="og:description" content="Selected work in strategy, operations, analytics, project delivery and economic development.">
+  <meta property="og:url" content="https://aabadariki.github.io/AdebukolaAbadariki.github.io/">
+  <meta property="og:image" content="https://aabadariki.github.io/AdebukolaAbadariki.github.io/assets/Headshot.png">
+  <link rel="canonical" href="https://aabadariki.github.io/AdebukolaAbadariki.github.io/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --navy:#11233c;--navy-deep:#0c192c;--navy-mid:#203955;
+      --ink:#182b42;--muted:#536170;--paper:#f7f5ef;--white:#fff;
+      --line:#dddcd4;--gold:#c6a15a;--gold-dark:#795819;--gold-soft:#eee3cb;
+      --serif:"Cormorant Garamond",Georgia,serif;
+      --sans:"DM Sans",Arial,sans-serif;
+      --max:1200px;--pad:clamp(20px,5vw,72px);
     }
-
-    .nav-links.active {
-      display: flex;
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.65}
+    h1,h2,h3,p,figure{margin:0}
+    a{color:inherit}
+    img{display:block;max-width:100%}
+    button{font:inherit}
+    :focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+    .wrap{width:min(var(--max),100% - 2 * var(--pad));margin-inline:auto}
+    .skip-link{position:fixed;z-index:100;top:8px;left:8px;transform:translateY(-150%);padding:12px 16px;background:#fff;color:var(--navy)}
+    .skip-link:focus{transform:translateY(0)}
+    .site-header{position:sticky;top:0;z-index:40;background:var(--navy-deep);color:#fff;border-bottom:1px solid #c6a15435}
+    .header-inner{display:flex;justify-content:space-between;align-items:center;min-height:74px;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex:none}
+    .monogram{display:grid;place-items:center;width:37px;height:37px;border:1px solid var(--gold);font-family:var(--serif);font-weight:700;font-size:20px;line-height:1;color:var(--gold)}
+    .brand-name{font-size:14px;line-height:1.3;font-weight:600;letter-spacing:.015em}
+    .nav-toggle{display:none;color:#fff;background:none;border:1px solid #fff5;padding:8px 14px;cursor:pointer}
+    .nav-links{display:flex;align-items:center;gap:clamp(16px,2.8vw,40px);margin:0;padding:0;list-style:none}
+    .nav-links a{display:inline-block;text-decoration:none;color:#e4e7eb;font-size:14px;font-weight:500;padding:10px 0;border-bottom:1px solid transparent}
+    .nav-links a:hover,.nav-links a[aria-current="location"]{color:#edcc88;border-bottom-color:#edcc88}
+    .nav-links .nav-contact{border:1px solid var(--gold);padding:8px 17px;color:#f0d29a}
+    .nav-links .nav-contact:hover{background:var(--gold);color:var(--navy-deep)}
+    .hero{background:var(--navy);color:#fff;padding:clamp(52px,6.4vw,93px) 0 58px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.82fr);align-items:center;gap:clamp(40px,7.5vw,116px)}
+    .eyebrow{color:var(--gold-dark);font-size:12px;letter-spacing:.14em;font-weight:700;text-transform:uppercase;line-height:1.5}
+    .hero .eyebrow{color:#edcc88;display:flex;align-items:center;gap:14px}
+    .hero .eyebrow::before{content:"";display:block;flex:0 0 34px;height:1px;background:var(--gold)}
+    .hero h1{font-family:var(--serif);font-size:clamp(58px,7.2vw,103px);font-weight:600;letter-spacing:-.055em;line-height:.9;margin-top:24px}
+    .hero h1 span{display:block;color:#e4c283;font-weight:500}
+    .hero-lead{font-family:var(--serif);font-size:clamp(26px,3.2vw,43px);font-weight:600;line-height:1.14;letter-spacing:-.025em;margin:27px 0 15px}
+    .hero-description{max-width:550px;color:#e0e5ec;font-size:clamp(15px,1.3vw,17px);line-height:1.8}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:48px;line-height:1.3;padding:13px 22px;font-size:14px;font-weight:700;text-decoration:none;border:1px solid transparent;transition:background .16s,color .16s,border-color .16s}
+    .btn-gold{background:#e1bd76;color:#10223b}
+    .btn-gold:hover{background:#f0d5a2}
+    .btn-outline{border-color:#b1bcd0;color:#fff}
+    .btn-outline:hover{background:#fff;color:var(--navy)}
+    .arrow{font-weight:500;font-size:17px;line-height:1}
+    .hero-location{color:#c0cad6;margin-top:28px;font-size:13px}
+    .portrait{position:relative;isolation:isolate;max-width:410px;justify-self:end;width:100%}
+    .portrait::before{content:"";position:absolute;z-index:-1;inset:-11px -11px 12px 11px;border:1px solid var(--gold)}
+    .portrait img{width:100%;aspect-ratio:4/4.8;object-fit:cover;object-position:50% 14%;height:auto;background:#bbc5d7}
+    .portrait figcaption{background:var(--navy-deep);border-left:2px solid var(--gold);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:12px 15px;font-size:12px;color:#e8e9ec}
+    .portrait figcaption strong{font-weight:600;color:#efd092}
+    .proof{background:#fff;border-bottom:1px solid var(--line)}
+    .proof-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+    .proof-item{padding:26px 22px 27px;border-right:1px solid var(--line);min-width:0}
+    .proof-item:first-child{padding-left:0}
+    .proof-item:last-child{border:0}
+    .proof-value{display:block;font-family:var(--serif);font-weight:700;letter-spacing:-.045em;line-height:1;font-size:clamp(35px,4vw,53px);color:var(--navy)}
+    .proof-label{display:block;margin-top:8px;max-width:215px;color:var(--muted);font-size:13px;line-height:1.45}
+    section.content-section{padding:clamp(62px,7.2vw,98px) 0}
+    .section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:32px}
+    .section-heading h2,.display-title{font-family:var(--serif);font-size:clamp(38px,5.5vw,62px);line-height:.99;letter-spacing:-.04em;font-weight:600;margin-top:10px}
+    .section-heading p:not(.eyebrow){font-size:15px;line-height:1.7;color:var(--muted);max-width:415px}
+    .work-feature{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);background:var(--navy);color:#fff;margin-bottom:18px;border-top:3px solid var(--gold);gap:28px;padding:clamp(27px,4vw,47px)}
+    .work-feature .eyebrow{color:#edcc88}
+    .work-feature h3{font-family:var(--serif);font-size:clamp(34px,4.7vw,52px);font-weight:600;letter-spacing:-.03em;line-height:1.04;margin:13px 0 14px}
+    .work-feature p:not(.eyebrow){color:#e0e5ec;line-height:1.75;font-size:15px}
+    .work-feature .role{margin-top:17px;color:#edcc88;font-weight:600;font-size:14px}
+    .feature-result{border-left:1px solid #c6a15566;padding-left:clamp(18px,3vw,34px);display:flex;flex-direction:column;justify-content:center}
+    .feature-result strong{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(45px,5.4vw,69px);color:#efcf91;line-height:1;margin:0 0 7px}
+    .feature-result .result-label{font-size:15px;color:white;font-weight:600}
+    .feature-result .status{margin-top:24px;padding-top:17px;border-top:1px solid #ffffff33;font-size:13px;line-height:1.6;color:#dce4ee}
+    .work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .work-card{background:#fff;border:1px solid var(--line);padding:clamp(23px,3vw,33px);display:flex;flex-direction:column;min-width:0}
+    .work-card .eyebrow{font-size:11px;letter-spacing:.105em}
+    .work-card h3{font-family:var(--serif);font-size:clamp(27px,3.1vw,36px);line-height:1.08;letter-spacing:-.025em;font-weight:600;margin:13px 0 12px}
+    .work-card>p:not(.eyebrow){font-size:15px;color:var(--muted);line-height:1.75;margin-bottom:20px}
+    .work-result{border-top:1px solid var(--line);padding-top:16px;margin-top:auto;font-size:14px;line-height:1.65}
+    .work-result strong{color:var(--navy);font-weight:700}
+    .tool-list{display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0;margin:19px 0 0}
+    .tool-list li{font-size:11px;font-weight:600;padding:4px 10px;border:1px solid #dddcd5;color:#46566b;background:#f9f8f5}
+    .technical{margin-top:42px}
+    .technical-top{display:flex;justify-content:space-between;align-items:baseline;gap:15px;margin-bottom:8px}
+    .technical-top h3{font-family:var(--serif);font-size:31px;font-weight:600;line-height:1.1}
+    .text-link{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--gold-dark);font-size:14px;font-weight:700}
+    .text-link:hover{text-decoration:underline;text-underline-offset:4px}
+    .technical-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+    .technical-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 12px 16px 0;border-bottom:1px solid var(--line);text-decoration:none}
+    .technical-link:nth-child(even){padding-left:20px;border-left:1px solid var(--line)}
+    .technical-link>div{min-width:0}
+    .technical-link:hover{color:var(--gold-dark)}
+    .technical-link strong{font-weight:700;font-size:15px;line-height:1.4;display:block}
+    .technical-link span:not(.arrow){display:block;font-size:12px;color:var(--muted);margin-top:3px}
+    .technical-link .arrow{color:var(--gold-dark);padding:0 4px}
+    .experience{background:white;border-block:1px solid var(--line)}
+    .career-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.15fr);gap:clamp(34px,6vw,86px)}
+    .career-intro{font-size:15px;color:var(--muted);margin-top:20px;line-height:1.75;max-width:290px}
+    .role-list{border-top:1px solid var(--line)}
+    .job{display:grid;grid-template-columns:132px minmax(0,1fr);gap:20px;padding:27px 0;border-bottom:1px solid var(--line)}
+    .job:first-child{padding-top:25px}
+    .job-date{font-weight:700;font-size:13px;color:var(--gold-dark)}
+    .job h3{font-family:var(--serif);font-size:29px;font-weight:600;letter-spacing:-.02em;line-height:1.13}
+    .job-org{font-size:14px;font-weight:700;line-height:1.5;margin:4px 0 9px;color:#334761}
+    .job p.description{font-size:14px;color:var(--muted);line-height:1.7}
+    .placements{display:grid;gap:12px;list-style:none;margin:17px 0 0;padding:0 0 0 13px;border-left:2px solid var(--gold-soft)}
+    .placements li{font-size:14px;color:var(--muted);line-height:1.65}
+    .placements strong{display:block;font-size:14px;color:var(--navy);font-weight:700}
+    .about-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:start}
+    .about-body .display-title{max-width:560px;margin-bottom:22px}
+    .about-body p:not(.eyebrow){font-size:16px;color:#3e4d5d;margin-bottom:17px;line-height:1.77}
+    .about-body .about-first{font-size:19px!important;color:var(--navy)!important;font-weight:500}
+    .education{display:flex;flex-wrap:wrap;gap:8px;margin-top:25px}
+    .education span{border-left:2px solid var(--gold);padding:5px 12px 6px;background:white;font-size:13px;font-weight:600}
+    .expertise-panel{border-top:3px solid var(--gold);background:white;padding:clamp(24px,3vw,33px)}
+    .expertise-panel h3{font-family:var(--serif);font-size:31px;line-height:1.1;font-weight:600;margin-bottom:8px}
+    .capability{padding:17px 0;border-bottom:1px solid var(--line)}
+    .capability:last-of-type{border-bottom:0;padding-bottom:5px}
+    .capability h4{font-size:15px;font-weight:700;margin:0 0 5px}
+    .capability p{font-size:14px;color:var(--muted);line-height:1.65}
+    .skills{margin-top:19px;display:flex;flex-wrap:wrap;gap:7px;font-size:12px;color:#40536a}
+    .skills span{border:1px solid #deddd7;padding:5px 9px}
+    .research{border-top:1px solid var(--line);background:#eae6dc;padding:clamp(42px,6vw,72px) 0}
+    .research-inner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,68px);align-items:center}
+    .research h2{font-family:var(--serif);font-size:clamp(34px,4.7vw,54px);line-height:1.03;font-weight:600;letter-spacing:-.035em;margin-top:8px}
+    .research p:not(.eyebrow){color:#405061;line-height:1.8;margin-bottom:15px}
+    .themes{display:flex;flex-wrap:wrap;gap:8px}
+    .themes span{border:1px solid #aaa394;padding:5px 10px;font-size:12px;font-weight:600}
+    .contact{background:var(--navy);color:white;padding:clamp(62px,9vw,110px) 0}
+    .contact-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:35px;align-items:center}
+    .contact .eyebrow{color:#edcc88}
+    .contact h2{font-family:var(--serif);font-size:clamp(44px,6.7vw,75px);font-weight:600;letter-spacing:-.045em;line-height:.98;margin:13px 0 19px}
+    .contact p:not(.eyebrow){max-width:580px;color:#dce5ed;font-size:16px;line-height:1.8}
+    .contact-options{border-left:1px solid #c6a15a65;padding-left:clamp(20px,4vw,47px)}
+    .email-label{font-size:12px;color:#edcc88;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+    .email-link{display:block;text-decoration:none;font-family:var(--serif);font-size:clamp(22px,3.2vw,38px);line-height:1.18;font-weight:600;margin:8px 0 22px;overflow-wrap:anywhere}
+    .email-link:hover{text-decoration:underline;text-underline-offset:5px}
+    .socials{display:flex;flex-wrap:wrap;gap:8px}
+    .socials a{font-size:13px;font-weight:600;text-decoration:none;border:1px solid #aeb9ca;padding:9px 13px}
+    .socials a:hover{background:#fff;color:var(--navy)}
+    footer{padding:21px 0;background:var(--navy-deep);color:#b7c2cf;font-size:12px}
+    .footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:center}
+    .footer-inner a{color:#f1d398;text-decoration:none}
+    .footer-inner a:hover{text-decoration:underline}
+    @media(max-width:850px){
+      .hero h1{font-size:clamp(55px,8.5vw,78px)}
+      .hero-grid{gap:34px;grid-template-columns:1.15fr .85fr}
+      .proof-item{padding:22px 14px}
+      .proof-label{font-size:12px}
+      .section-heading{align-items:flex-start;flex-direction:column;gap:13px}
+      .career-layout{grid-template-columns:1fr;gap:28px}
+      .career-intro{max-width:580px}
+      .contact-grid{grid-template-columns:1fr}
+      .contact-options{padding:20px 0 0;border-left:0;border-top:1px solid #c6a15a65}
     }
-
-    .nav-toggle {
-      display: block;
+    @media(max-width:680px){
+      html{scroll-padding-top:78px}
+      .header-inner{min-height:64px;flex-wrap:wrap;gap:8px}
+      .nav-links{width:100%;flex-wrap:wrap;padding:6px 0 13px;gap:6px 19px}
+      .js .nav-toggle{display:block}
+      .js .nav-links{display:none;flex-direction:column;align-items:stretch;gap:0}
+      .js .nav-links.open{display:flex}
+      .nav-links a{display:block;padding:13px 0}
+      .nav-links .nav-contact{margin-top:8px;text-align:center;padding:11px}
+      .hero{padding:45px 0 37px}
+      .hero-grid{grid-template-columns:minmax(0,1fr);gap:37px}
+      .hero h1{font-size:clamp(55px,12vw,79px);margin-top:19px}
+      .hero-lead{margin-top:22px}
+      .hero-location{margin-top:20px}
+      .portrait{justify-self:start;width:min(100%,340px);margin-right:8px}
+      .portrait img{aspect-ratio:4/4.2;object-position:50% 15%}
+      .proof-grid{grid-template-columns:1fr 1fr}
+      .proof-item{padding:20px 13px}
+      .proof-item:first-child,.proof-item:nth-child(3){padding-left:0}
+      .proof-item:nth-child(2){border-right:0}
+      .proof-item:nth-child(-n+2){border-bottom:1px solid var(--line)}
+      .proof-label{max-width:170px}
+      .work-feature,.work-grid,.about-grid,.research-inner,.technical-list{grid-template-columns:minmax(0,1fr)}
+      .work-feature{gap:22px}
+      .feature-result{border-left:0;border-top:1px solid #c6a15566;padding:20px 0 0}
+      .technical-link:nth-child(even){padding-left:0;border-left:0}
+      .job{grid-template-columns:1fr;gap:8px}
+      .technical-top{align-items:flex-start;flex-direction:column}
+      .contact-grid{gap:22px}
     }
-  }
-
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    background: var(--navy);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    padding: 80px 8% 60px;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute; inset: 0;
-    background: radial-gradient(ellipse at 70% 50%, rgba(26,60,94,0.6) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .hero-text { position: relative; z-index: 2; }
-  .hero-eyebrow {
-    font-size: 11px; font-weight: 600;
-    letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--gold-light);
-    margin-bottom: 1.2rem;
-    display: flex; align-items: center; gap: 12px;
-  }
-  .hero-eyebrow::before {
-    content: '';
-    display: block; width: 32px; height: 1px;
-    background: var(--gold);
-  }
-  .hero-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(42px, 5.5vw, 72px);
-    font-weight: 500; line-height: 1.05;
-    color: var(--white);
-    margin-bottom: 0.5rem;
-  }
-  .hero-name em {
-    font-style: italic; color: var(--gold-light);
-  }
-  .hero-title {
-    font-size: 15px; font-weight: 300;
-    color: rgba(255,255,255,0.6);
-    letter-spacing: 0.04em;
-    margin-bottom: 2rem;
-    text-transform: uppercase;
-  }
-  .hero-divider {
-    width: 48px; height: 2px;
-    background: var(--gold);
-    margin-bottom: 2rem;
-  }
-  .hero-statement {
-    font-size: 18px; font-weight: 300; line-height: 1.75;
-    color: rgba(255,255,255,0.82);
-    max-width: 480px;
-    margin-bottom: 2.8rem;
-  }
-  .hero-statement strong {
-    color: var(--white); font-weight: 500;
-  }
-  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
-  .btn-primary {
-    display: inline-block;
-    background: var(--gold);
-    color: var(--navy);
-    padding: 13px 30px;
-    font-size: 13px; font-weight: 600;
-    letter-spacing: 0.08em; text-transform: uppercase;
-    text-decoration: none;
-    transition: background 0.2s, transform 0.15s;
-  }
-  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
-  .btn-outline {
-    display: inline-block;
-    border: 1px solid rgba(255,255,255,0.35);
-    color: rgba(255,255,255,0.85);
-    padding: 13px 30px;
-    font-size: 13px; font-weight: 500;
-    letter-spacing: 0.08em; text-transform: uppercase;
-    text-decoration: none;
-    transition: border-color 0.2s, color 0.2s;
-  }
-  .btn-outline:hover { border-color: var(--gold-light); color: var(--gold-light); }
-
-  .hero-visual {
-    position: relative; z-index: 2;
-    display: flex; justify-content: flex-end; align-items: center;
-  }
-  .hero-photo-wrap {
-    position: relative;
-    width: min(380px, 42vw);
-  }
-  .hero-photo-frame {
-    position: absolute; inset: -12px -12px 12px 12px;
-    border: 2px solid rgba(184,146,42,0.35);
-    pointer-events: none;
-  }
-  .hero-photo {
-    width: 100%;
-    aspect-ratio: 3/4; object-fit: cover; object-position: top;
-    display: block;
-    filter: grayscale(15%) contrast(1.05);
-  }
-  .hero-badge {
-    position: absolute; bottom: -16px; left: -16px;
-    background: var(--gold);
-    padding: 12px 18px;
-    color: var(--navy);
-    font-size: 11px; font-weight: 700;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    line-height: 1.4;
-  }
-
-  /* SECTIONS COMMON */
-  section { padding: 96px 8%; }
-  .section-label {
-    font-size: 11px; font-weight: 600;
-    letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 1rem;
-    display: flex; align-items: center; gap: 10px;
-  }
-  .section-label::before {
-    content: '';
-    display: block; width: 24px; height: 1px;
-    background: var(--gold);
-  }
-  .section-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(32px, 4vw, 52px);
-    font-weight: 500; line-height: 1.1;
-    color: var(--navy);
-    margin-bottom: 1.5rem;
-  }
-  .section-rule {
-    width: 40px; height: 2px;
-    background: var(--gold);
-    margin-bottom: 2.5rem;
-  }
-
-  /* ABOUT */
-  .about { background: var(--off-white); }
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.6fr;
-    gap: 6rem;
-    align-items: start;
-  }
-  .about-stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2px;
-    margin-top: 2.5rem;
-  }
-  .stat-item {
-    background: var(--white);
-    padding: 1.5rem;
-    border-left: 3px solid var(--gold);
-  }
-  .stat-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 40px; font-weight: 500;
-    color: var(--navy);
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-  .stat-label {
-    font-size: 12px; font-weight: 500;
-    color: var(--text-muted);
-    text-transform: uppercase; letter-spacing: 0.06em;
-    line-height: 1.4;
-  }
-  .about-body p {
-    font-size: 16px; line-height: 1.85;
-    color: var(--text-body);
-    margin-bottom: 1.4rem;
-    font-weight: 300;
-  }
-  .about-body p:first-of-type {
-    font-size: 19px; font-weight: 400;
-    color: var(--navy-mid);
-    line-height: 1.7;
-  }
-  .about-tags {
-    display: flex; flex-wrap: wrap; gap: 8px;
-    margin-top: 2rem;
-  }
-  .tag {
-    font-size: 12px; font-weight: 500;
-    padding: 5px 14px;
-    border: 1px solid var(--light-gray);
-    color: var(--navy-mid);
-    letter-spacing: 0.04em;
-    background: var(--white);
-  }
-
-  /* WHAT I DO */
-  .expertise { background: var(--white); }
-  .expertise-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-    margin-top: 0;
-  }
-  .expertise-card {
-    background: var(--off-white);
-    padding: 2.5rem;
-    border-top: 3px solid transparent;
-    transition: border-color 0.25s;
-  }
-  .expertise-card:hover { border-color: var(--gold); }
-  .expertise-icon {
-    font-size: 28px; margin-bottom: 1.2rem;
-    display: block;
-  }
-  .expertise-card h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 22px; font-weight: 600;
-    color: var(--navy);
-    margin-bottom: 0.8rem;
-    line-height: 1.2;
-  }
-  .expertise-card p {
-    font-size: 14px; line-height: 1.75;
-    color: var(--text-muted);
-    font-weight: 300;
-  }
-
-  /* PORTFOLIO */
-  .portfolio { background: var(--navy); }
-  .portfolio .section-title { color: var(--white); }
-  .portfolio .section-label { color: var(--gold-light); }
-  .portfolio .section-label::before { background: var(--gold-light); }
-  .portfolio-intro {
-    font-size: 16px; line-height: 1.8; font-weight: 300;
-    color: rgba(255,255,255,0.7);
-    max-width: 640px;
-    margin-bottom: 4rem;
-  }
-  .portfolio-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2px;
-  }
-  .project-card {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.08);
-    padding: 2.5rem;
-    transition: background 0.25s, border-color 0.25s;
-    text-decoration: none;
-  }
-  .project-card:hover {
-    background: rgba(255,255,255,0.07);
-    border-color: rgba(184,146,42,0.4);
-  }
-  .project-tag {
-    font-size: 10px; font-weight: 700;
-    letter-spacing: 0.15em; text-transform: uppercase;
-    color: var(--gold-light);
-    margin-bottom: 1rem;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .project-tag::before {
-    content: '';
-    display: block; width: 16px; height: 1px;
-    background: var(--gold);
-  }
-  .project-card h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 24px; font-weight: 500;
-    color: var(--white);
-    margin-bottom: 0.8rem;
-    line-height: 1.2;
-  }
-  .project-card p {
-    font-size: 14px; line-height: 1.75;
-    color: rgba(255,255,255,0.55);
-    font-weight: 300;
-    margin-bottom: 1.5rem;
-  }
-  .project-insight {
-    font-size: 13px; font-weight: 500;
-    color: var(--gold-light);
-    font-style: italic;
-    padding-top: 1.2rem;
-    border-top: 1px solid rgba(255,255,255,0.1);
-  }
-  .project-tools {
-    display: flex; gap: 8px; flex-wrap: wrap;
-    margin-top: 1rem;
-  }
-  .tool-tag {
-    font-size: 11px; font-weight: 500;
-    padding: 3px 10px;
-    border: 1px solid rgba(255,255,255,0.15);
-    color: rgba(255,255,255,0.5);
-    letter-spacing: 0.03em;
-  }
-
-  /* REPORT TEASER */
-  .report { background: var(--off-white); }
-  .report-inner {
-    background: var(--navy);
-    padding: 5rem;
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 5rem;
-    align-items: center;
-  }
-  .report-label {
-    font-size: 10px; font-weight: 700;
-    letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--gold-light);
-    margin-bottom: 0.8rem;
-    display: flex; align-items: center; gap: 10px;
-  }
-  .report-label::before {
-    content: ''; display: block;
-    width: 20px; height: 1px; background: var(--gold);
-  }
-  .report-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(30px, 3.5vw, 48px);
-    font-weight: 500; line-height: 1.1;
-    color: var(--white);
-    margin-bottom: 1.2rem;
-  }
-  .report-title em { font-style: italic; color: var(--gold-light); }
-  .report-desc {
-    font-size: 15px; line-height: 1.8; font-weight: 300;
-    color: rgba(255,255,255,0.65);
-    margin-bottom: 2rem;
-  }
-  .report-volumes {
-    display: flex; flex-direction: column; gap: 12px;
-  }
-  .volume-item {
-    display: flex; align-items: flex-start; gap: 1.2rem;
-    padding: 1.2rem;
-    border: 1px solid rgba(255,255,255,0.1);
-    background: rgba(255,255,255,0.03);
-  }
-  .volume-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 36px; font-weight: 400;
-    color: var(--gold);
-    line-height: 1; flex-shrink: 0;
-  }
-  .volume-info { flex: 1; }
-  .volume-title {
-    font-size: 14px; font-weight: 600;
-    color: var(--white);
-    margin-bottom: 3px;
-  }
-  .volume-sub {
-    font-size: 12px; color: rgba(255,255,255,0.45);
-    font-weight: 300;
-  }
-  .volume-status {
-    font-size: 10px; font-weight: 700;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    padding: 3px 10px;
-    background: rgba(184,146,42,0.2);
-    color: var(--gold-light);
-    margin-top: 6px; display: inline-block;
-  }
-
-  /* EXPERIENCE STRIP */
-  .experience { background: var(--white); }
-  .exp-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 2px;
-    margin-top: 1rem;
-  }
-  .exp-item {
-    padding: 2rem;
-    border-top: 2px solid var(--light-gray);
-    transition: border-color 0.2s;
-  }
-  .exp-item:hover { border-color: var(--gold); }
-  .exp-period {
-    font-size: 11px; font-weight: 600;
-    color: var(--gold);
-    letter-spacing: 0.08em; text-transform: uppercase;
-    margin-bottom: 0.6rem;
-  }
-  .exp-role {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 18px; font-weight: 600;
-    color: var(--navy);
-    margin-bottom: 3px; line-height: 1.2;
-  }
-  .exp-org {
-    font-size: 13px; color: var(--text-muted);
-    font-weight: 300; margin-bottom: 0.8rem;
-  }
-  .exp-note {
-    font-size: 12px; line-height: 1.6;
-    color: var(--text-muted);
-    font-weight: 300;
-  }
-
-  /* CONTACT */
-  .contact { background: var(--navy); text-align: center; }
-  .contact .section-label { justify-content: center; }
-  .contact .section-label::before { display: none; }
-  .contact .section-title { color: var(--white); }
-  .contact-sub {
-    font-size: 17px; font-weight: 300; line-height: 1.8;
-    color: rgba(255,255,255,0.6);
-    max-width: 520px; margin: 0 auto 3rem;
-  }
-  .contact-links {
-    display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap;
-    margin-bottom: 3rem;
-  }
-  .contact-link {
-    display: flex; align-items: center; gap: 8px;
-    color: rgba(255,255,255,0.7);
-    text-decoration: none;
-    font-size: 14px; font-weight: 400;
-    padding: 10px 22px;
-    border: 1px solid rgba(255,255,255,0.2);
-    transition: all 0.2s;
-  }
-  .contact-link:hover {
-    color: var(--white);
-    border-color: var(--gold-light);
-    background: rgba(184,146,42,0.1);
-  }
-  .contact-email {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 28px; font-weight: 400;
-    color: var(--gold-light);
-    text-decoration: none;
-    display: block; margin-bottom: 0.5rem;
-    transition: color 0.2s;
-  }
-  .contact-email:hover { color: var(--white); }
-  .contact-location {
-    font-size: 13px; color: rgba(255,255,255,0.4);
-    letter-spacing: 0.06em; text-transform: uppercase;
-  }
-
-  /* FOOTER */
-  footer {
-    background: #08111F;
-    padding: 2rem 8%;
-    display: flex; align-items: center; justify-content: space-between;
-    border-top: 1px solid rgba(255,255,255,0.06);
-  }
-  .footer-brand {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 16px; color: rgba(255,255,255,0.4);
-  }
-  .footer-copy {
-    font-size: 12px; color: rgba(255,255,255,0.25);
-    letter-spacing: 0.04em;
-  }
-
-  /* ANIMATIONS */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .hero-text > * {
-    animation: fadeUp 0.7s ease forwards;
-    opacity: 0;
-  }
-  .hero-eyebrow { animation-delay: 0.1s; }
-  .hero-name { animation-delay: 0.25s; }
-  .hero-title { animation-delay: 0.35s; }
-  .hero-divider { animation-delay: 0.4s; }
-  .hero-statement { animation-delay: 0.5s; }
-  .hero-ctas { animation-delay: 0.65s; }
-  .hero-visual {
-    animation: fadeUp 0.9s 0.3s ease forwards;
-    opacity: 0;
-  }
-
-  @media (max-width: 900px) {
-    .hero { grid-template-columns: 1fr; padding-top: 100px; }
-    .hero-visual { display: none; }
-    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
-    .expertise-grid { grid-template-columns: 1fr 1fr; }
-    .portfolio-grid { grid-template-columns: 1fr; }
-    .report-inner { grid-template-columns: 1fr; padding: 3rem; }
-    .exp-grid { grid-template-columns: 1fr 1fr; }
-    .nav-links { display: none; }
-  }
-</style>
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{transition:none!important;animation:none!important}
+    }
+    .eyebrow{text-transform:none;letter-spacing:.01em;font-size:13px}
+    .work-card .eyebrow{font-size:12px;letter-spacing:.01em}
+    .summit{background:var(--gold-soft);padding:26px 0;border-bottom:1px solid var(--line)}
+    .summit-inner{display:grid;grid-template-columns:1fr 1.5fr;gap:12px 40px;align-items:center}
+    .summit h2{font:600 30px/1.1 var(--serif);margin:0}
+    .work-card.compact{background:transparent}
+    .work-card.compact h3{font-size:25px}
+    .education{display:grid;list-style:none;padding:0}
+    .education li{border-left:2px solid var(--gold);background:#fff;padding:8px 14px;font-size:13px}
+    .education strong{display:block}
+    @media(max-width:680px){.summit-inner{grid-template-columns:1fr}}
+    .cert-title{font:600 27px/1.1 var(--serif);margin-top:30px}
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-
-<!-- NAV -->
-<nav>
-  <a class="nav-brand" href="#"><span>A.</span>Abadariki</a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#expertise">Expertise</a></li>
-    <li><a href="#portfolio">Portfolio</a></li>
-    <li><a href="#report">The Report</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero-text">
-    <p class="hero-eyebrow">Cross-sector Systems Analyst</p>
-    <h1 class="hero-name">Adebukola<br><em>Abadariki</em></h1>
-    <p class="hero-title">Data · Operations · Economic Development</p>
-    <div class="hero-divider"></div>
-    <p class="hero-statement">
-      Organisations are more efficient when complex data translates into <strong>clear operational and policy decisions.</strong> I turn data into decisions — across fintech, government, healthcare research, and public systems.
-    </p>
-    <div class="hero-ctas">
-      <a href="#portfolio" class="btn-primary">View My Work</a>
-      <a href="#contact" class="btn-outline">Get In Touch</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" aria-label="Adebukola Abadariki — Home">
+        <span class="monogram" aria-hidden="true">AA</span>
+        <span class="brand-name">Adebukola Abadariki</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav id="main-nav" class="nav-links" aria-label="Main navigation">
+        <a href="#work">Selected work</a>
+        <a href="#report">Research</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="nav-contact">Get in touch</a>
+      </nav>
     </div>
-  </div>
-  <div class="hero-visual">
-    <div class="hero-photo-wrap">
-      <div class="hero-photo-frame"></div>
-      <img class="hero-photo" src="assets/Headshot.png" alt="Adebukola Abadariki">
-      <div class="hero-badge">LJLA Fellow<br>VP, Class of Catalyst</div>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section class="about" id="about">
-  <div class="about-grid">
-    <div class="about-left">
-      <p class="section-label">About</p>
-      <h2 class="section-title">Who I Am</h2>
-      <div class="section-rule"></div>
-      <div class="about-stats">
-        <div class="stat-item">
-          <div class="stat-num">6+</div>
-          <div class="stat-label">Years Cross-sector Experience</div>
+  </header>
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-name">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Strategy &amp; systems analysis</p>
+          <h1 id="hero-name">Adebukola <span>Abadariki</span></h1>
+          <p class="hero-lead">Strategy and analysis for business growth and economic development.</p>
+          <p class="hero-description">I work across public institutions, business operations and project delivery, with a long-term focus on enterprise growth and Nigeria’s productive sectors.</p>
+          <div class="actions">
+            <a class="btn btn-gold" href="#work">Explore my work <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline" href="#contact">Get in touch</a>
+          </div>
+          <p class="hero-location">Based in Lagos, Nigeria · Open to opportunities and collaboration</p>
         </div>
-        <div class="stat-item">
-          <div class="stat-num">12K</div>
-          <div class="stat-label">LJLA Applicants — Top 30 Selected</div>
+        <figure class="portrait">
+          <img src= "asset/Headshot.png" width="1364" height="2048" alt="Adebukola Abadariki wearing a blue suit" fetchpriority="high">
+          <figcaption><strong>LJLA Alumnus, 2025–2026</strong><span>MBA · Operations</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="proof" aria-label="Selected career achievements">
+      <div class="wrap proof-grid">
+        <div class="proof-item"><span class="proof-value">6+</span><span class="proof-label">Years of cross-sector experience</span></div>
+        <div class="proof-item"><span class="proof-value">₦25m+</span><span class="proof-label">Cash and in-kind support mobilised with the PPL team</span></div>
+        <div class="proof-item"><span class="proof-value">30</span><span class="proof-label">LJLA fellows selected from over 12,000 applicants, including me</span></div>
+        <div class="proof-item"><span class="proof-value">200+</span><span class="proof-label">Mini Savings customers grown from launch with the Daxlinks branch team</span></div>
+      </div>
+    </section>
+    <section class="summit" aria-labelledby="summit-title"><div class="wrap summit-inner">
+      <h2 id="summit-title">Nigerian Economic Summit (NES #32)</h2>
+      <p><strong>Session Anchor, 2026.</strong> Researched and helped design the “Productivity Revolution for Growth” session at the summit convened by the Nigerian Economic Summit Group (NESG): set out the economic context, proposed the format and speakers, then coordinated the speakers and moderator through to delivery. Also contributed research and design to the “Building Integrated Industrial Ecosystems” session.</p>
+    </div></section>
+    <section class="content-section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">Portfolio</p><h2 id="work-title">Selected work</h2></div>
+          <p>Real problems, rigorous analysis and practical execution — from commercial growth to public-sector programmes and applied research.</p>
         </div>
-        <div class="stat-item">
-          <div class="stat-num">21%</div>
-          <div class="stat-label">User Engagement Surge at MEVRON</div>
+        <article class="work-feature">
+          <div>
+            <p class="eyebrow">Public innovation · Project delivery · 2026</p>
+            <h3>Pee-Poo to Power Lagos</h3>
+            <p>A team-led circular economy sanitation pilot in Ojota, Lagos, designed to, convert sanitation waste into value, combat open defeacation and improve public sanitation. I led partnership development and resource mobilisation, coordinating stakeholders and supporting technical delivery.</p>
+            <p class="role">My contribution: partnerships, resource mobilisation and implementation coordination.</p>
+          </div>
+          <div class="feature-result">
+            <strong>₦25m+</strong>
+            <span class="result-label">Mobilised in cash and in-kind support with the project team.</span>
+            <span class="status">Main implementation work completed; final technical checks, including gas quality verification, and close-out activities remain.</span>
+          </div>
+        </article>
+        <div class="work-grid">
+          <article class="work-card">
+            <p class="eyebrow">Public systems · 2024–2025</p>
+            <h3>Lagos on-street parking policy</h3>
+            <p>Analysed parking behaviour, willingness to pay and perceptions of regulated parking to support a policy report and management decisions at LASPA.</p>
+            <div class="work-result">Based on 318 responses to an open survey. <strong>Findings presented to the Governor of Lagos State.</strong></div>
+            <ul class="tool-list" aria-label="Areas of practice"><li>Survey analysis</li><li>Policy</li><li>Reporting</li></ul>
+          </article>
+          <article class="work-card">
+            <p class="eyebrow">Management analytics · 2024–2025</p>
+            <h3>Revenue performance by sector</h3>
+            <p>Compared revenue across sectors at the Lagos State Parking Authority to separate the main contributors from the lower-contributing areas.</p>
+            <div class="work-result"><strong>Priorities for attention:</strong> identified quick wins and sectors that warranted a closer review.</div>
+            <ul class="tool-list" aria-label="Areas of practice"><li>Revenue analysis</li><li>Prioritisation</li></ul>
+          </article>
+          <article class="work-card">
+            <p class="eyebrow">Business growth · 2020–2023</p>
+            <h3>Daxlinks Global — Lagos to Ibadan</h3>
+            <p>Helped lead the company's first geographic expansion by assessing the market, establishing local operations and coordinating the launch of financial services products.</p>
+            <div class="work-result"><strong>Four-person branch; 200+ Mini Savings customers.</strong> Achieved with the branch team, from launch to growth.</div>
+            <ul class="tool-list" aria-label="Areas of practice"><li>Market research</li><li>Growth strategy</li><li>Operations</li></ul>
+          </article>
+          <article class="work-card">
+            <p class="eyebrow">Business operations · 2023–2024</p>
+            <h3>Mevron — regional growth strategy</h3>
+            <p>Managed South-West operations, using performance data and location strategy to guide a six-month expansion initiative and coordinate operational teams.</p>
+            <div class="work-result"><strong>21% increase in active users</strong> associated with the expansion initiative.</div>
+            <ul class="tool-list" aria-label="Areas of practice"><li>KPI monitoring</li><li>Market expansion</li><li>Team management</li></ul>
+          </article>
+          <article class="work-card compact">
+            <p class="eyebrow">Applied research · Health analytics</p>
+            <h3>Pancreatic cancer survival analysis</h3>
+            <p>Used Kaplan–Meier survival analysis and Cox proportional hazards modelling to examine associations between demographic, socioeconomic and clinical characteristics and survival outcomes.</p>
+            <div class="work-result"><strong>Applied statistical modelling</strong> to support research-grade analysis of survival outcomes.</div>
+            <ul class="tool-list" aria-label="Areas of practice"><li>R</li><li>Survival analysis</li><li>Regression</li></ul>
+          </article>
+          <article class="work-card compact">
+            <p class="eyebrow">Applied research · Pharmaceutical intelligence</p>
+            <h3>Diagnostic centre location assessment</h3>
+            <p>Mapped at-risk populations for a UK pharmaceutical client, developing geographic visualisations to inform assessment of prospective diagnostic centre locations.</p>
+            <div class="work-result"><strong>Geographic decision support</strong> for evaluating locations against potential patient need.</div>
+            <ul class="tool-list" aria-label="Areas of practice"><li>Tableau</li><li>Geospatial analysis</li><li>Healthcare research</li></ul>
+          </article>
         </div>
-        <div class="stat-item">
-          <div class="stat-num">3</div>
-          <div class="stat-label">Continents of Analytical Work</div>
-        </div>
-      </div>
-    </div>
-    <div class="about-body">
-      <p>I am a cross-sector strategy and operations analyst with over six years of experience turning complex data into decisions that drive institutional and operational performance.</p>
-      <p>My career has spanned fintech, e-hailing, government, healthcare research, and public policy — not by accident, but because the problems that interest me most sit at the intersection of data, institutions, and systems. I have built reporting frameworks for government executives, led market expansions across South-West Nigeria, conducted cancer research analysis presented at international conferences, and mapped rare disease risk populations for pharmaceutical clients across UK cities.</p>
-      <p>As a Fellow of the Lateef Jakande Leadership Academy — selected from over 12,000 applicants — I have worked embedded inside Lagos State Government, supporting Executive Directors and Special Advisers on revenue systems, infrastructure execution, and operational performance. I currently serve as Vice President of the Class of Catalyst cohort.</p>
-      <p>My thinking is increasingly oriented toward how data, institutions, and productive sectors — infrastructure, agriculture, mining — can drive economic outcomes and shared prosperity. That is the problem I want to spend my career on.</p>
-      <div class="about-tags">
-        <span class="tag">Systems Thinking</span>
-        <span class="tag">Data Analytics</span>
-        <span class="tag">Public Policy</span>
-        <span class="tag">Operations Strategy</span>
-        <span class="tag">Development Finance</span>
-        <span class="tag">Institutional Performance</span>
-        <span class="tag">SQL · Python · R · STATA</span>
-        <span class="tag">Tableau · Excel</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- EXPERTISE -->
-<section class="expertise" id="expertise">
-  <p class="section-label">What I Do</p>
-  <h2 class="section-title">Core Areas of Practice</h2>
-  <div class="section-rule"></div>
-  <div class="expertise-grid">
-    <div class="expertise-card">
-      <span class="expertise-icon">⬡</span>
-      <h3>Data & Analytics</h3>
-      <p>Transforming complex datasets into actionable insights — from survival analysis and regression modelling to executive dashboards and performance reporting frameworks.</p>
-    </div>
-    <div class="expertise-card">
-      <span class="expertise-icon">⬡</span>
-      <h3>Strategy & Operations</h3>
-      <p>Designing and executing market expansion strategies, KPI tracking systems, and cross-functional operational frameworks that give leadership immediate visibility into where to act.</p>
-    </div>
-    <div class="expertise-card">
-      <span class="expertise-icon">⬡</span>
-      <h3>Public Systems & Policy</h3>
-      <p>Working at the intersection of government operations and data — revenue systems, service delivery analytics, institutional performance, and policy implementation support.</p>
-    </div>
-    <div class="expertise-card">
-      <span class="expertise-icon">⬡</span>
-      <h3>Research & Intelligence</h3>
-      <p>Producing research-grade analytical work — from healthcare data modelling to economic and trade intelligence — that informs real decisions at senior leadership level.</p>
-    </div>
-    <div class="expertise-card">
-      <span class="expertise-icon">⬡</span>
-      <h3>Programme Management</h3>
-      <p>Coordinating complex, multi-stakeholder initiatives from design through execution — tracking milestones, managing dependencies, and keeping leadership informed at every stage.</p>
-    </div>
-    <div class="expertise-card">
-      <span class="expertise-icon">⬡</span>
-      <h3>Economic Development</h3>
-      <p>Building understanding of how productive sectors — agriculture, mining, infrastructure — interact with institutions, capital, and policy to drive shared economic prosperity.</p>
-    </div>
-  </div>
-</section>
-
-<!-- PORTFOLIO -->
-<section class="portfolio" id="portfolio">
-  <p class="section-label">Portfolio</p>
-  <h2 class="section-title">Selected Work</h2>
-  <p class="portfolio-intro">A selection of analytical and operational work across sectors. Each project represents a real problem, a real analysis, and a real decision improved.</p>
-  <div class="portfolio-grid">
-
-    <a class="project-card" href="https://github.com/aabadariki/Portfolio_Projects/blob/main/SQL_Portfolio_project_1.sql" target="_blank">
-      <p class="project-tag">Public Health · SQL</p>
-      <h3>Global COVID-19 Data Exploration</h3>
-      <p>Used SQL Server to analyse global COVID-19 datasets — examining infection rates, mortality patterns, and vaccination progress across countries and continents.</p>
-      <p class="project-insight">"Data infrastructure determines how fast a government can respond to a crisis."</p>
-      <div class="project-tools">
-        <span class="tool-tag">SQL</span>
-        <span class="tool-tag">Data Exploration</span>
-        <span class="tool-tag">Public Health</span>
-      </div>
-    </a>
-
-    <a class="project-card" href="https://github.com/aabadariki/Portfolio_Projects/tree/main/NYSE_Project" target="_blank">
-      <p class="project-tag">Financial Analysis · Excel</p>
-      <h3>NYSE S&P 500 Revenue & Sector Analysis</h3>
-      <p>Analysed historical financial data from S&P 500 companies — built P&L statements, revenue forecasts, and sector comparison visualisations from Kaggle's NYSE dataset.</p>
-      <p class="project-insight">"Revenue growth across sectors is rarely equal — concentration risk is hidden in the average."</p>
-      <div class="project-tools">
-        <span class="tool-tag">Excel</span>
-        <span class="tool-tag">Financial Modelling</span>
-        <span class="tool-tag">Sector Analysis</span>
-      </div>
-    </a>
-
-    <a class="project-card" href="https://public.tableau.com/app/profile/adebukola.abadariki/vizzes" target="_blank">
-      <p class="project-tag">Data Visualisation · Tableau</p>
-      <h3>Tableau Visualisation Portfolio</h3>
-      <p>A collection of dashboards, charts, and interactive visualisations — translating complex datasets into clear visual narratives for decision-makers and non-technical audiences.</p>
-      <p class="project-insight">"A chart that needs explaining has already failed half its job."</p>
-      <div class="project-tools">
-        <span class="tool-tag">Tableau</span>
-        <span class="tool-tag">Dashboards</span>
-        <span class="tool-tag">Data Storytelling</span>
-      </div>
-    </a>
-
-    <a class="project-card" href="https://github.com/aabadariki/Portfolio_Projects/blob/main/Adebukola_Excel_Project_Bike_Dashboard.xlsx" target="_blank">
-      <p class="project-tag">Business Intelligence · Excel</p>
-      <h3>Bike Sales Performance Dashboard</h3>
-      <p>Transformed raw sales data into an interactive Excel dashboard — segmented by customer demographics, geography, and product category to surface insights for sales managers.</p>
-      <p class="project-insight">"A well-designed dashboard turns a sales manager's instinct into evidence."</p>
-      <div class="project-tools">
-        <span class="tool-tag">Excel</span>
-        <span class="tool-tag">Business Intelligence</span>
-        <span class="tool-tag">Sales Analytics</span>
-      </div>
-    </a>
-
-  </div>
-</section>
-
-<!-- ABADARIKI REPORT -->
-<section class="report" id="report">
-  <div class="report-inner">
-    <div>
-      <p class="report-label">Coming Soon</p>
-      <h2 class="report-title"><em>The Abadariki Report</em><br>Nigeria Export Intelligence Series</h2>
-      <p class="report-desc">A two-part practitioner's guide to exporting from Nigeria's productive sectors — combining systems analysis, regulatory intelligence, and practical operational guidance for entrepreneurs, businesses, and policymakers.</p>
-      <a href="#contact" class="btn-primary">Notify Me on Release</a>
-    </div>
-    <div class="report-volumes">
-      <div class="volume-item">
-        <div class="volume-num">01</div>
-        <div class="volume-info">
-          <div class="volume-title">Agriculture Exports</div>
-          <div class="volume-sub">From Farm to Foreign Market — A Practitioner's Guide to Agricultural Exports from Nigeria</div>
-          <div class="volume-status">In Progress</div>
+        <div class="technical" id="technical">
+          <div class="technical-top"><h3>Technical projects &amp; demonstrations</h3><a class="text-link" href="https://github.com/aabadariki" target="_blank" rel="noopener noreferrer">Visit GitHub <span aria-hidden="true">↗</span></a></div>
+          <div class="technical-list">
+            <a class="technical-link" href="https://github.com/aabadariki/Portfolio_Projects/blob/main/SQL_Portfolio_project_1.sql" target="_blank" rel="noopener noreferrer"><div><strong>Global COVID-19 data exploration</strong><span>SQL · Public health data</span></div><span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="technical-link" href="https://github.com/aabadariki/Portfolio_Projects/tree/main/NYSE_Project" target="_blank" rel="noopener noreferrer"><div><strong>NYSE S&amp;P 500 financial analysis</strong><span>Excel · Financial modelling</span></div><span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </div>
-      <div class="volume-item">
-        <div class="volume-num">02</div>
-        <div class="volume-info">
-          <div class="volume-title">Mining Exports</div>
-          <div class="volume-sub">From Ground to Global Market — A Practitioner's Guide to Mining Exports from Nigeria</div>
-          <div class="volume-status">Coming Soon</div>
+    </section>
+    <section class="research" id="report" aria-labelledby="research-title">
+      <div class="wrap research-inner">
+        <div><p class="eyebrow">Research interests</p><h2 id="research-title">Economic development through productive sectors.</h2></div>
+        <div>
+          <p>I am exploring the systems that enable enterprises and economies to become more productive, including Nigeria's export value chains, infrastructure, industrial development and institutional effectiveness.</p>
+          <div class="themes"><span>Agriculture &amp; Value Addition</span><span>Infrastructure</span><span>Export Competitiveness</span><span>Enterprise Productivity</span></div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section class="experience" id="experience">
-  <p class="section-label">Experience</p>
-  <h2 class="section-title">Where I Have Worked</h2>
-  <div class="section-rule"></div>
-  <div class="exp-grid">
-    <div class="exp-item">
-      <p class="exp-period">2024 – Present</p>
-      <p class="exp-role">LJLA Fellow & Sr. Special Assistant</p>
-      <p class="exp-org">Lagos State Government</p>
-      <p class="exp-note">Embedded across MDAs. Revenue systems, infrastructure execution, and operational policy support.</p>
-    </div>
-    <div class="exp-item">
-      <p class="exp-period">2024 – 2025</p>
-      <p class="exp-role">Programme Analyst</p>
-      <p class="exp-org">Lagos State Ministry of Innovation / LASPA</p>
-      <p class="exp-note">Produced a flagship report presented directly to the Governor of Lagos State.</p>
-    </div>
-    <div class="exp-item">
-      <p class="exp-period">2023 – 2024</p>
-      <p class="exp-role">Research & Analytics Consultant</p>
-      <p class="exp-org">Multiple Clients — USA / UK / Africa</p>
-      <p class="exp-note">Cancer research, rare disease mapping, World Bank data analysis, and pharmaceutical intelligence.</p>
-    </div>
-    <div class="exp-item">
-      <p class="exp-period">2023 – 2024</p>
-      <p class="exp-role">Senior Operations Manager</p>
-      <p class="exp-org">MEVRON</p>
-      <p class="exp-note">Led South-West expansion. Drove a 21% user engagement surge — highest in company history.</p>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="contact" id="contact">
-  <p class="section-label">Contact</p>
-  <h2 class="section-title">Let's Work Together</h2>
-  <p class="contact-sub">Whether you are looking for an analyst, a collaborator, or someone to think through a complex systems problem — I would be glad to hear from you.</p>
-  <div class="contact-links">
-    <a href="https://www.linkedin.com/in/adebukola-abadariki/" target="_blank" class="contact-link">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-      LinkedIn
-    </a>
-    <a href="https://github.com/aabadariki" target="_blank" class="contact-link">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-      GitHub
-    </a>
-    <a href="https://public.tableau.com/app/profile/adebukola.abadariki/vizzes" target="_blank" class="contact-link">
-      ⬡ Tableau Public
-    </a>
-  </div>
-  <a href="mailto:aabadariki@yahoo.com" class="contact-email">aabadariki@yahoo.com</a>
-  <p class="contact-location">Lagos, Nigeria &nbsp;·&nbsp; Available for Remote Collaboration</p>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <span class="footer-brand">Adebukola Abadariki</span>
-  <span class="footer-copy">© 2026 · All rights reserved</span>
-</footer>
-
-<!-- JS FOR MOBILE MENU -->
-<script>
-  function toggleMenu() {
-    const nav = document.getElementById("navLinks");
-    nav.classList.toggle("active");
-  }
-</script>
-
+    </section>
+    <section class="content-section experience" id="experience" aria-labelledby="experience-title">
+      <div class="wrap career-layout">
+        <div>
+          <p class="eyebrow">Career</p>
+          <h2 class="display-title" id="experience-title">Where I've worked</h2>
+          <p class="career-intro">My experience sits at the intersection of analytical work, operational leadership and project implementation.</p>
+        </div>
+        <div class="role-list">
+          <article class="job">
+            <p class="job-date">2024 – Present</p>
+            <div>
+              <h3>Analyst</h3>
+              <p class="job-org">Lagos State Government</p>
+              <ul class="placements">
+                <li><strong>Programme Analyst · Ministry of Innovation, Science &amp; Technology</strong>Transferred to the Ministry in 2025; returned in September 2026 after completing the leadership fellowship.</li>
+                <li><strong>Fellow · Lateef Jakande Leadership Academy (2025–2026)</strong>One of 30 fellows selected from over 12,000 applicants. Served as third-quarter Vice President of the Class of Catalyst. Rotated through Ibile Holdings and the Offices of the Special Advisers on Tax and Revenue and on Works and Infrastructure. Led partnership development and resource mobilisation for the team innovation project.</li>
+                <li><strong>Data Analyst, later Senior Data Analyst · Lagos State Parking Authority (2024–2025)</strong>Parking policy analysis, sector revenue analysis, management reporting and Excel dashboards.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="job">
+            <p class="job-date">2023 – 2024</p>
+            <div><h3>Senior Operations Specialist</h3><p class="job-org">Mevron</p><p class="description">Managed South-West operations, coordinated a data-informed expansion initiative and developed performance monitoring to guide operational decisions.</p></div>
+          </article>
+          <article class="job">
+            <p class="job-date">2023 – 2024</p>
+            <div><h3>Independent Research &amp; Analytics Consultant</h3><p class="job-org">International clients · Remote</p><p class="description">Supported medical research through statistical modelling and pharmaceutical location assessment through geographic analysis.</p></div>
+          </article>
+          <article class="job">
+            <p class="job-date">2020 – 2023</p>
+            <div><h3>Business Operations Manager — Strategy &amp; Growth</h3><p class="job-org">Daxlinks Global Limited</p><p class="description">Helped expand into Ibadan, established branch operations with the team, and oversaw financial services products and growth initiatives.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="content-section" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div class="about-body">
+          <p class="eyebrow">About me</p>
+          <h2 class="display-title" id="about-title">A problem-solver with a systems perspective.</h2>
+          <p class="about-first">I am interested in how organisations, institutions and people can work more productively — and how evidence can help them get there.</p>
+          <p>Over six years of cross-sector work, I have built reporting systems for public-sector executives, led business expansion initiatives, supported applied research and helped deliver a multi-stakeholder sanitation project. My experience combines analytical rigour with the realities of implementation.</p>
+          <p>My MBA in Entrepreneurship and Operations Management shapes how I approach growth and delivery. Before that, a degree in Biochemistry grounded me in scientific method. I completed the Lateef Jakande Leadership Academy Fellowship in September 2026.</p>
+          <p>My long-term ambition is to contribute to economic transformation through stronger institutions, enterprise productivity and investment in productive sectors.</p>
+          <ul class="education"><li><strong>MBA, Entrepreneurship &amp; Operations Management</strong>University of Ibadan</li><li><strong>BSc Biochemistry</strong>University of Ibadan</li><li><strong>Executive Programme</strong>Lagos Business School, 2026</li></ul>
+          <h3 class="cert-title">Certifications</h3>
+          <ul class="education"><li><strong>Financial Modeling &amp; Valuation Analyst (FMVA)®</strong>Corporate Finance Institute, 2022</li><li><strong>Business Intelligence &amp; Data Analyst (BIDA)™</strong>Corporate Finance Institute, 2022</li><li><strong>Business Analytics Nanodegree</strong>Udacity, 2023</li><li><strong>Programming for Data Science with Python Nanodegree</strong>Udacity, 2023</li></ul>
+        </div>
+        <aside class="expertise-panel" aria-labelledby="expertise-title">
+          <h3 id="expertise-title">How I can contribute</h3>
+          <div class="capability"><h4>Business analysis &amp; performance insights</h4><p>KPI frameworks, financial and operational analysis, management dashboards and executive decision support.</p></div>
+          <div class="capability"><h4>Strategy &amp; operations</h4><p>Market assessment, business growth, process improvement and translating strategic priorities into measurable actions.</p></div>
+          <div class="capability"><h4>Strategic projects &amp; programmes</h4><p>Stakeholder engagement, partnership development, resource mobilisation, planning, delivery and progress reporting.</p></div>
+          <div class="capability"><h4>Research &amp; public systems</h4><p>Applied statistical research, policy analysis, institutional performance and evidence-based problem-solving.</p></div>
+          <div class="skills" aria-label="Analytical and project tools"><span>Excel</span><span>SQL</span><span>R</span><span>Python</span><span>Tableau</span><span>STATA</span><span>Jira</span><span>Trello</span></div>
+        </aside>
+      </div>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">Let's work together.</h2>
+          <p>I am open to opportunities and collaborations in business analytics, strategy, business operations and strategic projects, particularly work with a meaningful economic or development impact.</p>
+        </div>
+        <div class="contact-options">
+          <span class="email-label">Email me</span>
+          <a class="email-link" href="mailto:aabadariki@yahoo.com">aabadariki@yahoo.com</a>
+          <div class="socials">
+            <a href="https://www.linkedin.com/in/adebukola-abadariki/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="https://github.com/aabadariki" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://public.tableau.com/app/profile/adebukola.abadariki/vizzes" target="_blank" rel="noopener noreferrer">Tableau Public ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>© <span id="year">2026</span> Adebukola Abadariki. All rights reserved.</span><a href="#home">Back to top ↑</a></div></footer>
+  <script>
+    (() => {
+      const menu = document.querySelector('.nav-toggle');
+      const nav = document.getElementById('main-nav');
+      const links = Array.from(nav.querySelectorAll('a'));
+      const setMenu = open => {
+        nav.classList.toggle('open', open);
+        menu.setAttribute('aria-expanded', String(open));
+        menu.textContent = open ? 'Close' : 'Menu';
+      };
+      menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+      links.forEach(link => link.addEventListener('click', () => setMenu(false)));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+          setMenu(false);
+          menu.focus();
+        }
+      });
+      window.matchMedia('(min-width: 681px)').addEventListener('change', e => {
+        if (e.matches) setMenu(false);
+      });
+      const updateActive = () => {
+        let active = '';
+        for (const link of links) {
+          const section = document.querySelector(link.getAttribute('href'));
+          if (section && section.getBoundingClientRect().top <= 130) active = link.getAttribute('href');
+        }
+        for (const link of links) {
+          if (link.getAttribute('href') === active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
+      };
+      window.addEventListener('scroll', updateActive, {passive:true});
+      window.addEventListener('resize', updateActive);
+      updateActive();
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
 </body>
 </html>
